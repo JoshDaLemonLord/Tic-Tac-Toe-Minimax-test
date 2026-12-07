@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - Minimax project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="game-container">
+        <h1>Tic Tac Toe</h1>
+
+        <section class="scoreboard" aria-label="Scoreboard">
+            <div class="score-box">
+                <span class="score-label">You (<span class="player-x">X</span>)</span>
+                <span id="player-score" class="score-value">0</span>
+            </div>
+            <div class="score-box">
+                <span class="score-label">Draws</span>
+                <span id="draw-score" class="score-value">0</span>
+            </div>
+            <div class="score-box">
+                <span class="score-label">Bot (<span class="player-o">O</span>)</span>
+                <span id="bot-score" class="score-value">0</span>
+            </div>
+        </section>
+
+        <p id="status-message" class="status-text">Your Turn (<span class="player-x">X</span>)</p>
+
+        <div class="board" id="board">
+            <button class="cell" data-index="0" aria-label="Cell 1"><span class="key-hint">1</span></button>
+            <button class="cell" data-index="1" aria-label="Cell 2"><span class="key-hint">2</span></button>
+            <button class="cell" data-index="2" aria-label="Cell 3"><span class="key-hint">3</span></button>
+            <button class="cell" data-index="3" aria-label="Cell 4"><span class="key-hint">4</span></button>
+            <button class="cell" data-index="4" aria-label="Cell 5"><span class="key-hint">5</span></button>
+            <button class="cell" data-index="5" aria-label="Cell 6"><span class="key-hint">6</span></button>
+            <button class="cell" data-index="6" aria-label="Cell 7"><span class="key-hint">7</span></button>
+            <button class="cell" data-index="7" aria-label="Cell 8"><span class="key-hint">8</span></button>
+            <button class="cell" data-index="8" aria-label="Cell 9"><span class="key-hint">9</span></button>
+        </div>
+
+        <div class="controls-row">
+            <button id="reset-btn" class="reset-btn">Next Round (R)</button>
+            <button id="reset-scores-btn" class="secondary-btn">Reset Scores</button>
+        </div>
+
+        <footer class="instructions">
+            <p class="desktop-hint"><strong>Controls:</strong> You are <strong>X</strong>, Bot is <strong>O</strong>. Click or press <strong>1–9</strong> to play. Press <strong>R</strong> for next round.</p>
+            <p class="mobile-hint"><strong>Controls:</strong> You are <strong>X</strong>, Bot is <strong>O</strong>. Tap a square to play. Starter alternates each round.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
