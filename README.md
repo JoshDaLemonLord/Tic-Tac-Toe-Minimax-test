@@ -1,24 +1,26 @@
 # Tic-Tac-Toe: Human vs. Bot
 
-A browser-based Tic-Tac-Toe game where a human player competes against a bot. The project includes a responsive interface, score tracking, keyboard controls, and automatic alternating starts between rounds.
+A responsive browser-based Tic-Tac-Toe game where you compete against a minimax-powered bot. It includes score tracking, keyboard controls, winning-line highlights, and alternating starting players.
 
 ## Features
 
-- Play Tic-Tac-Toe against a bot
-- Strategic bot behavior: takes winning moves and blocks player wins
+- Play as **X** against a bot that plays as **O**
+- Unbeatable minimax AI that considers every possible future move
 - Alternating starting player for each round
 - Player, draw, and bot score tracking
-- Highlighted winning combination
+- Highlighted winning combinations
 - Mouse, touch, and keyboard controls
 - Responsive layout for desktop and mobile devices
 
+## Live Demo
+
+<https://joshdalemonlord.github.io/Tic-Tac-Toe-Minimax-test/>
+
 ## How to Play
 
-You play as **X** and the bot plays as **O**.
-
-- Select an empty square to place X
-- Match three marks horizontally, vertically, or diagonally to win
-- Use the **Next Round** button or press **R** to start another round
+- Select an empty square to place **X**
+- Connect three marks horizontally, vertically, or diagonally to win
+- Use **Next Round** or press **R** to start another round
 - Use **Reset Scores** to clear the scoreboard
 
 ### Keyboard Controls
@@ -26,7 +28,7 @@ You play as **X** and the bot plays as **O**.
 - **1–9**: Place X in the corresponding board square
 - **R**: Start the next round
 
-The number pad layout follows the board from left to right and top to bottom:
+The number keys follow the board layout:
 
 ```text
 1 | 2 | 3
@@ -59,13 +61,14 @@ No build tools or dependencies are required.
 ```text
 .
 ├── index.html  # Page structure and game interface
-├── script.js   # Game logic, bot moves, scores, and controls
-└── style.css   # Layout, visual styling, and responsive design
+├── script.js   # Game logic, minimax AI, scores, and controls
+├── style.css   # Layout, visual styling, and responsive design
+└── README.md
 ```
 
 ## Bot Logic
 
-The bot checks for immediate winning moves first, then blocks the player's immediate winning move. If neither situation applies, it chooses randomly from the available squares.
+The bot uses the **minimax** algorithm to evaluate all available moves. Each move is scored based on whether it leads to a bot win, a player win, or a draw. It prefers faster wins and delays losses, then randomly chooses among equally best moves.
 
 ## Technologies
 
