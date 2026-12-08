@@ -1,27 +1,28 @@
 # Tic-Tac-Toe: Human vs. Bot
 
-A responsive browser-based Tic-Tac-Toe game where you compete against a minimax-powered bot. It includes score tracking, keyboard controls, winning-line highlights, and alternating starting players.
+A responsive browser-based Tic-Tac-Toe game where you play as **X** against a minimax-powered bot that plays as **O**.
 
 ## Features
 
-- Play as **X** against a bot that plays as **O**
-- Unbeatable minimax AI that considers every possible future move
+- Play as **X** against a bot that uses the minimax algorithm
 - Alternating starting player for each round
 - Player, draw, and bot score tracking
 - Highlighted winning combinations
 - Mouse, touch, and keyboard controls
 - Responsive layout for desktop and mobile devices
+- A reset button for the board and a separate reset button for scores
 
 ## Live Demo
 
-<https://joshdalemonlord.github.io/Tic-Tac-Toe-Minimax-test/>
+https://joshdalemonnlord.github.io/Tic-Tac-Toe-Minimax-test/
 
 ## How to Play
 
-- Select an empty square to place **X**
-- Connect three marks horizontally, vertically, or diagonally to win
-- Use **Next Round** or press **R** to start another round
-- Use **Reset Scores** to clear the scoreboard
+- Select an empty square to place **X**.
+- Connect three marks horizontally, vertically, or diagonally to win.
+- Use **Next Round** or press **R** to start another round.
+- Use **Reset Scores** to clear the player, draw, and bot totals.
+- The starting player alternates after each round.
 
 ### Keyboard Controls
 
@@ -54,21 +55,26 @@ No build tools or dependencies are required.
    cd Tic-Tac-Toe-Minimax-test
    ```
 
-3. Open `index.html` in a browser.
+3. Open `index.html` in your browser.
 
 ## Project Structure
 
 ```text
-.
-├── index.html  # Page structure and game interface
-├── script.js   # Game logic, minimax AI, scores, and controls
-├── style.css   # Layout, visual styling, and responsive design
-└── README.md
+index.html  — Page structure and game interface
+script.js   — Game logic, minimax AI, scoring, and controls
+style.css   — Layout, visual styling, and responsive design
+README.md   — Project documentation
 ```
 
 ## Bot Logic
 
-The bot uses the **minimax** algorithm to evaluate all available moves. Each move is scored based on whether it leads to a bot win, a player win, or a draw. It prefers faster wins and delays losses, then randomly chooses among equally best moves.
+The bot evaluates possible moves with minimax. For each move, it recursively explores future positions and scores them as follows:
+
+- Bot win: **10 minus search depth**
+- Player win: **depth minus 10**
+- Draw: **0**
+
+The bot prefers faster wins and slower losses. When multiple moves have the same best score, it randomly chooses one of them, so repeated rounds can vary without reducing the bot's optimal play.
 
 ## Technologies
 
